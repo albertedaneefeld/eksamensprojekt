@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontakt | Alberte Danefeld – Multimediedesigner</title>
+  <meta name="description" content="Kontakt Alberte Danefeld – multimediedesigner i Odense. Skriv om projekter, praktikplads eller spørgsmål.">
+
+  <!-- Font: Jost (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/kontakt.css">
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="Til forsiden">
+        <img src="img/logo.png" alt="FS logo" class="logo-img" width="320" height="304">
+      </a>
+
+      <!-- Burgermenu (kun CSS) -->
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Åbn/luk menu">
+      <label for="nav-toggle" class="nav-toggle-label">
+        <span></span>
+      </label>
+
+      <nav class="main-nav" aria-label="Hovedmenu">
+        <ul>
+          <li><a href="index.html">Forside</a></li>
+          <li><a href="ommig.html">Om mig</a></li>
+          <li><a href="projekter.html">Projekter</a></li>
+          <li><a href="kontakt.html" class="btn btn-nav" aria-current="page">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========== KONTAKT ========== -->
+  <main>
+    <section class="contact container">
+
+      <!-- Venstre kolonne: tekst og info -->
+      <div class="contact-info">
+        <p class="eyebrow">Kontakt</p>
+        <h1>Lad os skabe noget sammen</h1>
+        <p class="intro">
+          Har du et projekt, en praktikplads eller bare et spørgsmål?
+          Skriv til mig via formularen eller brug oplysningerne herunder.
+        </p>
+
+        <ul class="info-list">
+          <li>
+            <span class="icon-circle" aria-hidden="true">@</span>
+            <div>
+              <span class="info-label">Email</span>
+              <a href="mailto:alberte.danefeld@live.dk" class="info-value">alberte.danefeld@live.dk</a>
+            </div>
+          </li>
+          <li>
+            <span class="icon-circle" aria-hidden="true">&#9743;</span>
+            <div>
+              <span class="info-label">Telefon</span>
+              <a href="tel:+4560245413" class="info-value">+45 60 24 54 13</a>
+            </div>
+          </li>
+          <li>
+            <span class="icon-circle" aria-hidden="true">&#8982;</span>
+            <div>
+              <span class="info-label">Lokation</span>
+              <span class="info-value">Odense, Danmark</span>
+            </div>
+          </li>
+        </ul>
+
+        <ul class="social">
+          <li><a href="https://www.instagram.com/albertedanefeld/" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram (åbner i ny fane)">IG</a></li>
+          <li><a href="https://www.linkedin.com/in/alberte-danefeld-j%C3%B8rgensen-6b688b452/" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (åbner i ny fane)">in</a></li>
+          <li><a href="https://pin.it/5eb2WnlQg" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Pinterest (åbner i ny fane)">P</a></li>
+        </ul>
+      </div>
+
+      <!-- Højre kolonne: formular -->
+      <div class="form-card">
+        <h2>Send mig en besked</h2>
+
+        <!-- Formularen sendes via FormSubmit til din mail -->
+        <form action="https://formsubmit.co/alberte.danefeld@live.dk" method="POST" class="contact-form">
+
+          <!-- Skjulte indstillinger til FormSubmit -->
+          <input type="hidden" name="_subject" value="Ny besked fra din portfolio">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <!-- Hvor den besøgende sendes hen efter afsendelse (skift til din egen URL når siden er online) -->
+          <input type="hidden" name="_next" value="http://127.0.0.1:5500/kontakt.html">
+          <!-- Spam-fælde: skjult felt som kun robotter udfylder -->
+          <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off">
+
+          <div class="form-row">
+            <div class="field">
+              <label for="navn">Navn</label>
+              <input type="text" id="navn" name="Navn" placeholder="Dit navn" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="din@email.dk" autocomplete="email" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="emne">Emne</label>
+            <select id="emne" name="Emne" required>
+              <option value="" disabled selected>Vælg emne</option>
+              <option value="Projekt / samarbejde">Projekt / samarbejde</option>
+              <option value="Praktikplads">Praktikplads</option>
+              <option value="Spørgsmål">Spørgsmål</option>
+              <option value="Andet">Andet</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="besked">Besked</label>
+            <textarea id="besked" name="Besked" rows="6" placeholder="Skriv din besked her …" required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-submit">Send besked</button>
+        </form>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <p class="footer-title">Lad os skabe noget sammen</p>
+          <p class="footer-contact">
+            <a href="mailto:alberte.danefeld@live.dk">alberte.danefeld@live.dk</a>
+            <span class="dot" aria-hidden="true">·</span>
+            <a href="tel:+4560245413">+45 60 24 54 13</a>
+          </p>
+        </div>
+        <ul class="social social-footer">
+          <li><a href="https://www.instagram.com/albertedanefeld/" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram (åbner i ny fane)">IG</a></li>
+          <li><a href="https://www.linkedin.com/in/alberte-danefeld-j%C3%B8rgensen-6b688b452/" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (åbner i ny fane)">in</a></li>
+          <li><a href="https://pin.it/5eb2WnlQg" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Pinterest (åbner i ny fane)">P</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Portfolio · Multimediedesigner</p>
+        <nav aria-label="Footermenu">
+          <ul>
+            <li><a href="index.html">Forside</a></li>
+            <li><a href="ommig.html">Om mig</a></li>
+            <li><a href="projekter.html">Projekter</a></li>
+            <li><a href="kontakt.html">Kontakt</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

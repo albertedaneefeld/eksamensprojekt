@@ -1,0 +1,590 @@
+/* =========================================================
+   OM MIG – Alberte Danefeld
+   Mobile first: grundstyling er til mobil,
+   media queries bygger op til tablet og desktop.
+   Alt indhold følger samme venstrekant (.container).
+   ========================================================= */
+
+/* ---------- Variabler ---------- */
+:root {
+  --bg: #faf8f4;          /* lys creme baggrund (samme som logoets baggrund) */
+  --white: #ffffff;
+  --text: #2b2724;        /* mørk tekst */
+  --text-soft: #5a524c;   /* brødtekst */
+  --brown: #5c4636;       /* knapper */
+  --brown-dark: #47362a;  /* hover */
+  --beige: #e9e2d9;       /* tags og CTA-baggrund */
+  --border: #ddd5ca;      /* kanter */
+  --footer: #2e2926;      /* mørk footer */
+  --footer-text: #d9d2ca;
+
+  --font: "Jost", "Helvetica Neue", Arial, sans-serif;
+  --radius: 4px;
+  --container: 1240px;
+  --gutter: 1.5rem;       /* sidemargin – ændres i media queries */
+}
+
+/* ---------- Reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font);
+  font-weight: 400;
+  color: var(--text);
+  background-color: var(--bg);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Fælles container = fælles venstrekant for alt indhold */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* ---------- Knapper ---------- */
+.btn {
+  display: inline-block;
+  background-color: var(--brown);
+  color: var(--white);
+  font-family: var(--font);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background-color: var(--brown-dark);
+}
+
+/* Lille knap – samme størrelse som på forsiden og projektsiden */
+.btn-small {
+  padding: 0.95rem 1.4rem;
+  font-size: 0.72rem;
+  text-align: center;
+}
+
+/* Synlig fokus til tastaturbrugere */
+a:focus-visible,
+.nav-toggle:focus-visible + .nav-toggle-label {
+  outline: 2px solid var(--brown);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 80px;
+}
+
+.logo {
+  display: block;
+}
+
+.logo-img {
+  width: 60px;
+}
+
+/* Skjul selve checkboxen, men behold den tilgængelig */
+.nav-toggle {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Burger-ikon */
+.nav-toggle-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+
+.nav-toggle-label span,
+.nav-toggle-label span::before,
+.nav-toggle-label span::after {
+  position: relative;
+  display: block;
+  width: 24px;
+  height: 2px;
+  background-color: var(--text);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.nav-toggle-label span::before,
+.nav-toggle-label span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.nav-toggle-label span::before { top: -7px; }
+.nav-toggle-label span::after  { top: 7px; }
+
+/* Burger → kryds når menuen er åben */
+.nav-toggle:checked + .nav-toggle-label span {
+  background-color: transparent;
+}
+
+.nav-toggle:checked + .nav-toggle-label span::before {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.nav-toggle:checked + .nav-toggle-label span::after {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Mobilmenu – skjult som standard */
+.main-nav {
+  width: 100%;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.nav-toggle:checked ~ .main-nav {
+  max-height: 400px;
+}
+
+.main-nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.5rem 0 1.5rem;
+}
+
+.main-nav a {
+  display: block;
+  padding: 0.75rem 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+
+.main-nav .btn-nav {
+  margin-top: 0.5rem;
+  padding: 0.9rem 1.5rem;
+  text-align: center;
+  color: var(--white);
+}
+
+.main-nav .btn-nav:hover {
+  color: var(--white);
+}
+
+/* ========== MENU: AKTIV SIDE + HOVER - teksten bliver fed ========== */
+.main-nav a:not(.btn-nav) {
+  transition: color 0.2s ease, -webkit-text-stroke-width 0.2s ease;
+}
+
+.main-nav a:not(.btn-nav):hover,
+.main-nav a[aria-current]:not(.btn-nav) {
+  color: var(--text);
+  -webkit-text-stroke: 0.6px currentColor;
+}
+
+/* =========================================================
+   OM MIG – sektioner
+   ========================================================= */
+
+/* ---------- Fælles ---------- */
+.eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.section-title {
+  font-weight: 400;
+  font-size: clamp(1.75rem, 5vw, 2.2rem);
+  line-height: 1.25;
+  margin-bottom: 2rem;
+}
+
+/* ---------- Intro ---------- */
+.about {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+}
+
+.about-title {
+  font-weight: 400;
+  font-size: clamp(2.6rem, 9vw, 3.5rem);
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+}
+
+.about-subtitle {
+  font-style: italic;
+  font-weight: 300;
+  font-size: 1.3rem;
+  margin-bottom: 1.25rem;
+}
+
+.about-text p:not(.eyebrow):not(.about-subtitle) {
+  font-weight: 300;
+  font-size: 1rem;
+  color: var(--text-soft);
+  margin-bottom: 1.5rem;
+}
+
+.about-text .btn {
+  margin-top: 0.5rem;
+}
+
+.about-image img {
+  width: 100%;
+  aspect-ratio: 385 / 467;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+/* ---------- Baggrund ---------- */
+.background {
+  padding-bottom: 4rem;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.card {
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem 1.75rem;
+}
+
+.card h3 {
+  font-weight: 400;
+  font-size: 1.15rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Tidslinje med prikker */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.timeline li {
+  position: relative;
+  padding-left: 1.25rem;
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.45rem;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--brown);
+}
+
+.timeline .time {
+  display: block;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 0.15rem;
+}
+
+.timeline strong {
+  display: block;
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.timeline .place {
+  display: block;
+  font-weight: 300;
+  font-size: 0.85rem;
+  color: var(--text-soft);
+  line-height: 1.4;
+}
+
+/* Værktøjs-tags */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.tags li {
+  background-color: var(--beige);
+  border-radius: 2px;
+  padding: 0.4rem 0.75rem;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* ---------- CTA (samme som på projektsiden) ---------- */
+.cta {
+  background-color: var(--beige);
+  padding: 4rem 0;
+}
+
+.cta-box {
+  background-color: var(--white);
+  border-radius: var(--radius);
+  text-align: center;
+  padding: 3rem 1.5rem;
+}
+
+.cta-box h2 {
+  font-weight: 400;
+  font-size: clamp(1.5rem, 5vw, 1.9rem);
+  line-height: 1.3;
+  margin-bottom: 1rem;
+}
+
+.cta-box p {
+  font-weight: 300;
+  color: var(--text-soft);
+  margin-bottom: 1.75rem;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.site-footer {
+  background-color: var(--footer);
+  color: var(--footer-text);
+  padding: 3.5rem 0 2.5rem;
+}
+
+.footer-top {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.footer-title {
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.75rem, 5vw, 2.6rem);
+  line-height: 1.3;
+  color: var(--white);
+  margin-bottom: 0.75rem;
+}
+
+.footer-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  font-weight: 300;
+  font-size: 1.05rem;
+}
+
+.footer-contact a:hover {
+  color: var(--white);
+}
+
+.social {
+  display: flex;
+  gap: 0.9rem;
+}
+
+.social-link {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border: 1px solid var(--footer-text);
+  border-radius: 50%;
+  font-size: 1.1rem;
+  color: var(--white);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.social-link:hover {
+  background-color: var(--white);
+  color: var(--footer);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding-top: 1.75rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.footer-bottom ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+}
+
+.footer-bottom a:hover {
+  color: var(--white);
+}
+
+/* =========================================================
+   TABLET (fra 640px)
+   ========================================================= */
+@media (min-width: 640px) {
+  :root {
+    --gutter: 2.5rem;
+  }
+
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cta-box {
+    padding: 4rem 3rem;
+  }
+
+  .footer-top,
+  .footer-bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+/* =========================================================
+   DESKTOP (fra 960px)
+   ========================================================= */
+@media (min-width: 960px) {
+  :root {
+    --gutter: 4rem;
+  }
+
+  /* Vandret menu – burger og checkbox skjules */
+  .nav-toggle,
+  .nav-toggle-label {
+    display: none;
+  }
+
+  .header-inner {
+    flex-wrap: nowrap;
+    min-height: 122px;
+  }
+
+  .logo-img {
+    width: 76px;
+  }
+
+  .main-nav {
+    width: auto;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .main-nav ul {
+    flex-direction: row;
+    align-items: center;
+    gap: 3rem;
+    padding: 0;
+  }
+
+  .main-nav a {
+    padding: 0;
+  }
+
+  .main-nav .btn-nav {
+    margin-top: 0;
+    padding: 0.9rem 1.9rem;
+  }
+
+  /* Indhold */
+  .about {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: start;
+    padding-top: 6.5rem;
+    padding-bottom: 5rem;
+  }
+
+  .about-text p:not(.eyebrow):not(.about-subtitle) {
+    font-size: 0.95rem;
+  }
+
+  .background {
+    padding-bottom: 2.5rem;
+  }
+
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .cta {
+    padding: 6rem 0;
+  }
+
+  .cta-box {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 4rem 3rem;
+  }
+
+  .site-footer {
+    padding: 6rem 0 2.75rem;
+  }
+}
