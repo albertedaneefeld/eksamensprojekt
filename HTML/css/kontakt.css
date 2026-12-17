@@ -79,18 +79,10 @@ ul {
   text-transform: uppercase;
   border: 1px solid transparent;
   border-radius: var(--radius);
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-.btn:hover,
-.btn:focus-visible {
-  background-color: var(--brown-dark);
 }
 
 /* Synlig fokus til tastaturbrugere */
 a:focus-visible,
-button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
@@ -209,10 +201,6 @@ textarea:focus-visible,
   text-align: center;
   padding: 0.9rem 1.5rem;
   margin-top: 0.5rem;
-  color: var(--white);
-}
-
-.main-nav .btn-nav:hover {
   color: var(--white);
 }
 
